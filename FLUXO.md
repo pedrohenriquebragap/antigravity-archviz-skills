@@ -1,5 +1,9 @@
 # Como conduzir um projeto na versão 3
 
+## Escolha o comando compatível
+
+Os exemplos com dois-pontos foram verificados no CLI 1.6.4. Se o seletor do aplicativo não os encontrar, pesquise `/projeto` ou use os [atalhos opcionais do projeto](README.md#se-o-menu-mostrar-nenhum-resultado-correspondente). Com os atalhos, substitua os dois-pontos por hífen em todos os sete comandos deste guia. Por exemplo, `/archviz-projeto` inicia o ciclo e `/archviz-build` seleciona a modelagem.
+
 ## Comece pela tarefa
 
 No Antigravity use **/archviz:projeto** para conduzir o ciclo completo. Informe a pasta de trabalho, as referências, as medidas conhecidas e o que deseja receber. O agente executa os comandos do controlador no terminal. Para acompanhar uma etapa por vez, use os seis comandos abaixo em ordem. Uma etapa manual encerra depois de registrar sua aprovação. Se houver uma pausa solicitada pelo cliente, a orientação é respeitá-la.
@@ -27,7 +31,7 @@ agy plugin install https://github.com/pedrohenriquebragap/antigravity-archviz-sk
 agy plugin list
 ```
 
-3. Confirme **archviz 3.1.0**, 14 skills e uma regra. Na pasta habitual do trabalho, peça ao agente:
+3. Confirme **archviz 3.1.1**, 14 skills e uma regra. Na pasta habitual do trabalho, peça ao agente:
 
 ```text
 /archviz:projeto

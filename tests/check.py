@@ -41,5 +41,5 @@ for file in root.rglob("*.py"):
 
 assert (root / "rules/AGENTS.md").is_file()
 assert (root / "templates/GEMINI.md").is_file()
-assert manifest["version"] == "3.1.0"
+assert manifest["version"] == "3.1.1"
 print("OK — manifesto, regra nativa, 14 skills, caminhos locais e sintaxe Python")

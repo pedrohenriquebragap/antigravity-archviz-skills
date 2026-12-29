@@ -23,7 +23,21 @@ agy plugin install https://github.com/pedrohenriquebragap/antigravity-archviz-sk
 agy plugin list
 ```
 
-Confirme **archviz 3.1.0 · 14 skills · 1 regra**. Abra uma sessão nova. A memória da versão 2 é reutilizada. O fluxo cria um histórico separado no primeiro uso, sem presumir que o trabalho antigo já passou pela revisão. [Veja como migrar, retomar e voltar à versão anterior](FLUXO.md).
+Confirme **archviz 3.1.1 · 14 skills · 1 regra**. Abra uma sessão nova. A memória da versão 2 é reutilizada. O fluxo cria um histórico separado no primeiro uso, sem presumir que o trabalho antigo já passou pela revisão. [Veja como migrar, retomar e voltar à versão anterior](FLUXO.md).
+
+## Se o menu mostrar “Nenhum resultado correspondente”
+
+A [documentação do Antigravity](https://antigravity.google/docs/slash-commands/) indica o nome direto da skill. Pesquise **/projeto** e confira a descrição do Archviz. No CLI 1.6.4, o seletor também identifica **/archviz:projeto**. Os exemplos com dois-pontos neste guia usam a sintaxe desse CLI.
+
+Para ter comandos sem dois-pontos e evitar conflitos com outras skills chamadas spec, build e review, instale os atalhos opcionais na raiz do projeto aberto. Troque o último argumento pelo caminho da sua pasta.
+
+```bash
+python3 "$HOME/.gemini/config/plugins/archviz/scripts/atalhos.py" "/caminho/do/projeto"
+```
+
+Abra uma nova conversa no mesmo projeto. Digite **/archviz-projeto** para o ciclo completo ou use **/archviz-spec**, **/archviz-plan**, **/archviz-build**, **/archviz-lookdev**, **/archviz-review** e **/archviz-render**. Se a lista continuar desatualizada, reabra o projeto. Como alternativa, escreva “Leia ~/.gemini/config/plugins/archviz/skills/projeto/SKILL.md e siga o fluxo na pasta atual”.
+
+Os sete atalhos ficam em .agents/skills e remetem ao plugin instalado no perfil local. Eles não duplicam o controlador nem substituem arquivos personalizados. Para removê-los, repita o comando acrescentando `--remover`.
 
 ## Novidades da versão 3.1
 
@@ -107,6 +121,7 @@ Para experimentar as seis etapas, veja a [demonstração reproduzível](examples
 python3 tests/check.py
 python3 tests/state.py
 python3 tests/test_workflow.py
+python3 tests/test_atalhos.py
 blender -b --factory-startup --python-exit-code 1 -P tests/auditoria.py
 agy plugin validate . --strict
 ```

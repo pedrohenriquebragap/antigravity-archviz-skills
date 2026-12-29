@@ -10,6 +10,7 @@ import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 
+import atalhos
 import audit_config
 import state
 
@@ -378,7 +379,7 @@ def verify(root, data, active):
     return prior
 
 
-def status(data):
+def status(data, root):
     active, block = replay(data)
     current = STAGES[len(active)] if len(active) < len(STAGES) else None
     return {
@@ -390,7 +391,7 @@ def status(data):
         "aprovadas": list(active),
         "proximo": "resolver ou voltar"
         if block
-        else f"/archviz:{current}"
+        else atalhos.command(root, current)
         if current
         else "entregar arquivos conferidos",
     }
@@ -438,7 +439,7 @@ def run(project, op, rev=None, stage=None, reason=None, report=None, name=None):
             data = json.loads(path.read_text(encoding="utf8"))
             active, block = replay(data)
             require(memory["projeto"] == data["projeto"], "Projeto divergente")
-            info = status(data)
+            info = status(data, root)
             current = info["etapa"]
             if op == "historico":
                 return data
@@ -495,7 +496,7 @@ def run(project, op, rev=None, stage=None, reason=None, report=None, name=None):
                     "Use arquivos novos por etapa",
                 )
             write(path, data)
-            return status(data)
+            return status(data, root)
         finally:
             handle.close()
             lock.unlink(missing_ok=True)
