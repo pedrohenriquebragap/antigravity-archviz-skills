@@ -1,0 +1,13 @@
+{
+  "name": "archviz",
+  "displayName": "Archviz • Blender",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "description": "Arquitetura, maquetes em escala e mobiliário fotorrealista com Blender e MCP.",
+  "author": {"name": "pedrohenriquebragap"},
+  "suggestedPrompts": [
+    "Planeje um interior a partir da planta e valide as cotas antes de modelar.",
+    "Crie uma maquete física virtual 1:50 com cobertura removível.",
+    "Fotografe o banco de nogueira em Cycles e revise os encaixes em detalhe."
+  ]
+}
