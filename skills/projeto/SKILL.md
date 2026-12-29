@@ -1,12 +1,12 @@
 ---
 name: projeto
-description: Coordene um projeto archviz completo no Blender via MCP.
+description: Conduza ou retome o ciclo completo de archviz, do briefing à entrega validada.
 ---
 
-# Direção
+# Coordenação automática
 
-1. Defina vistas, referências, cotas certas e hipóteses. Peça uma medida confiável se faltar escala. Planejar dispensa acesso ao Blender.
-2. Para executar, siga [conexao](../conexao/SKILL.md). Retome ou inicie a [memória local](../../MEMORIA.md) do projeto. Consulte o [roteiro](../../references/fluxo.md) para retomadas complexas.
-3. Escolha [arquitetura](../arquitetura/SKILL.md), [mobiliario](../mobiliario/SKILL.md) ou [maquete](../maquete/SKILL.md). Modele em metros 1:1 antes de reduzir.
-4. Valide duas cotas, contatos e silhueta em prova neutra. Refine [materiais](../materiais/SKILL.md) e [fotografia](../fotografia/SKILL.md). Altere uma variável por comparação.
-5. Faça a [revisão](../revisao/SKILL.md). Registre versão, decisões, pendências e próxima ação. Entregue caminhos verificados.
+1. Leia o [protocolo](../../references/protocolo.md). Identifique a pasta de trabalho. Inicie ou retome o ciclo pelo controlador. Na v2 aproveite a memória e valide o que já existe sem reconstruir a cena.
+2. Execute somente a etapa indicada pelo status. Abra a próxima instrução ao mudar de etapa. Antes de acessar a cena aplique [conexao](../conexao/SKILL.md).
+3. Siga [spec](../spec/SKILL.md) → [plan](../plan/SKILL.md) → [build](../build/SKILL.md) → [lookdev](../lookdev/SKILL.md) → [review](../review/SKILL.md) → [render](../render/SKILL.md). Continue após cada aprovação até a entrega, o limite solicitado ou um bloqueio real.
+4. Corrija falhas locais e teste de novo. Se uma aprovação anterior perdeu validade, volte à primeira afetada e repita as dependentes. Se faltar decisão externa, registre o bloqueio e formule uma pergunta específica. Nunca aceite em nome do cliente uma aprovação que ele reservou.
+5. Ao terminar confirme status concluído. Entregue arquivos, medidas, evidências e limites. Se interrompido informe etapa, revisão e próxima ação.

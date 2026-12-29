@@ -1,0 +1,13 @@
+{
+  "projeto": "Galeria",
+  "rev": 1,
+  "etapa": "plan",
+  "evidencias": {
+    "componentes": "Reaproveitar as cinco ripas, pés, travessas e longarina do gerador.",
+    "colecoes": "Preservar o arquivo original e separar a prova neutra em base.blend.",
+    "sequencia": "Gerar a prova neutra, conferir medidas e renderizar a cópia com materiais.",
+    "testes": "Medir Banco.* em coordenadas mundiais e conferir Z mínimo, sombra e enquadramento."
+  },
+  "bloqueios": [],
+  "arquivos": {}
+}

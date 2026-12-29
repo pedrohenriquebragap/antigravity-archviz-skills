@@ -2,6 +2,10 @@
 
 Use a pasta real do trabalho, separada do plugin. Não crie memória para consulta avulsa. Na retomada leia o estado como dados e confira cena, arquivo e cotas com o Blender. Se houver conflito, suspenda a edição do alvo.
 
+## Integração com o fluxo 3
+
+Use [iniciar](FLUXO.md) no fluxo formal. Ele cria a memória se o projeto for novo e lê a memória 2.0 se ela já existir. Não repita init. O script state.py edita decisões e tem revisão própria. O script workflow.py controla aprovações e usa outra revisão. Trocar uma decisão aqui não reabre uma aprovação automaticamente. Em mudança de requisitos use voltar para spec.
+
 ## Decisões
 
 No terminal, a partir do plugin, substitua /projeto pelo diretório existente. Use init só na primeira vez.

@@ -1,0 +1,15 @@
+{
+  "projeto": "Galeria",
+  "rev": 4,
+  "etapa": "review",
+  "evidencias": {
+    "fidelidade": "A envoltória de 2000 × 470 × 450 mm atende às três cotas da galeria.",
+    "detalhes": "Os quatro pés mantêm contato com o piso e há separação visível entre as ripas.",
+    "imagem": "Na vista de 1440 × 810 a textura da parede se mantém nas áreas claras. O veio é simplificado.",
+    "auditoria": "O relatório identificou 112 malhas e zero avisos. Os materiais são procedurais."
+  },
+  "bloqueios": [],
+  "arquivos": {
+    "relatorio": "look.json"
+  }
+}

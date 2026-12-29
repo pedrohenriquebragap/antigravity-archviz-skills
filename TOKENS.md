@@ -13,6 +13,18 @@ As linhas são cenários independentes. A primeira soma os blocos YAML sem os de
 
 **Quando a economia diminui** — se o agente abrir o guia de memória, acrescente 532 tokens. Para a referência de iluminação, acrescente 443. Um ambiente com os dois chega a 2.231. Abrir todos os documentos de uma vez pode custar mais que na v1. Carregue apenas o material relativo à decisão atual.
 
+## Versão 3.0
+
+A versão 3 adiciona seis etapas formais. A tabela anterior documenta as versões históricas. Na v3, a regra tem 110 tokens e o conjunto de metadados tem 322. Uma tarefa avulsa de mobiliário com conexão e regra soma 532. As 14 skills completas mais a regra somam 2.868. O roteiro de ambiente com as seis etapas, as especialidades relevantes e uma leitura do protocolo soma 3.059 tokens de instruções.
+
+Para economizar, consulte status e uma aprovação específica com consultar, em vez de enviar o histórico inteiro. Leia cada referência apenas quando necessária. A verificação local dos arquivos utiliza disco e CPU sem enviar o conteúdo dos binários ao modelo.
+
+Para comparar diretamente a versão instalada com a 2.0 em um clone com histórico:
+
+```bash
+uv run --no-project --with tiktoken python scripts/tokens.py --base 3464b54
+```
+
 ## Respostas do Blender
 
 No arquivo da galeria, com 115 objetos, o teste desloca uma ripa em 10 mm em memória, sem salvar o arquivo. Resultados no Blender 5.3.1 RC:

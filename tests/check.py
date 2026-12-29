@@ -9,6 +9,12 @@ manifest = json.loads((root / "plugin.json").read_text())
 assert (root / manifest["logo"]).is_file()
 expected = {
     "projeto",
+    "spec",
+    "plan",
+    "build",
+    "lookdev",
+    "review",
+    "render",
     "conexao",
     "arquitetura",
     "maquete",
@@ -35,5 +41,5 @@ for file in root.rglob("*.py"):
 
 assert (root / "rules/AGENTS.md").is_file()
 assert (root / "templates/GEMINI.md").is_file()
-assert manifest["version"] == "2.0.0"
-print("OK — manifesto, regra nativa, 8 skills, caminhos locais e sintaxe Python")
+assert manifest["version"] == "3.0.0"
+print("OK — manifesto, regra nativa, 14 skills, caminhos locais e sintaxe Python")

@@ -1,51 +1,71 @@
-# Archviz para Antigravity
+# Archviz 3 para Antigravity
 
-Oito skills em português para desenvolver **arquitetura, maquetes e mobiliário** no Blender via MCP. O fluxo parte de cotas verificáveis e termina com revisão visual de materiais, luz e fotografia no Cycles.
+Desenvolva **arquitetura, maquetes e mobiliário** no Blender via MCP. O coordenador conduz o trabalho em seis etapas e registra o que foi verificado antes de avançar.
+
+```text
+  DEFINIR      PLANEJAR      MODELAR       ILUMINAR       REVISAR      ENTREGAR
+   spec   ───►   plan   ───►  build   ───► lookdev  ───►  review ───►  render
+                                ▲             ▲              │
+                                └─────────────┴──────────────┘
+                                  corrigir e validar de novo
+```
 
 ![Galeria em Cycles com banco ripado, painel de nogueira e vaso de cerâmica sob luz lateral](assets/galeria.png)
 
-*Galeria · banco de 2.000 × 470 × 450 mm · câmera de 50 mm · materiais procedurais · [código da cena](examples/galeria.py) · [baixar os arquivos Blender](https://github.com/pedrohenriquebragap/antigravity-archviz-skills/releases/tag/v1.0.0)*
+*Galeria · banco de 2.000 × 470 × 450 mm · [cena e prévias da demonstração](https://github.com/pedrohenriquebragap/antigravity-archviz-skills/releases/tag/v3.0.0) · [arquivos para Blender 4.5 LTS e 5.3 RC](https://github.com/pedrohenriquebragap/antigravity-archviz-skills/releases/tag/v1.0.0)*
 
-## Versão 2.0
+## Instalar ou atualizar da versão 2
 
-O [AGENTS.md integrado](rules/AGENTS.md) orienta a seleção de skills. O Antigravity carrega essa regra do diretório rules. As instruções detalhadas ficam em referências consultadas conforme a tarefa.
-
-- **Contexto** — o roteiro de ambiente caiu de 2.547 para 1.256 tokens de instruções. Veja a [metodologia, os custos adicionais e os limites da estimativa](TOKENS.md).
-- **Retomada** — a [memória por pasta](MEMORIA.md) registra cotas em mm, decisões, pendências e revisão. O script rejeita gravações com revisão antiga.
-- **Blender** — peça um [resumo](scripts/scene_summary.py), verifique [diferenças](scripts/scene_diff.py) após cada lote e consulte a auditoria por páginas. O plugin não inicia processos em segundo plano. A skill orienta o agente a executar esses passos.
-- **Projetos externos** — [GEMINI.md](templates/GEMINI.md) é um modelo opcional para copiar ou incorporar às instruções de um projeto. Preserve as instruções existentes. A instalação do plugin já inclui a regra nativa.
-
-## Comece pelo Antigravity
-
-Com o [Antigravity CLI](https://www.agy.dev/docs/plugins/) instalado, execute no terminal:
+Use o [Antigravity CLI](https://www.agy.dev/docs/plugins/), Python 3.10+ e uma [ponte MCP para Blender](MCP.md). Guarde seus projetos e personalizações fora da pasta do plugin, que será substituída na atualização.
 
 ```bash
 agy plugin install https://github.com/pedrohenriquebragap/antigravity-archviz-skills.git
 agy plugin list
 ```
 
-Confira se aparece **archviz 2.0.0** com oito skills e uma regra. Para atualizar da v1, repita a instalação após preservar eventuais edições locais no plugin. Abra uma nova sessão. Para editar cenas, configure uma das pontes do [guia MCP](MCP.md). O pacote usa o servidor existente e não registra servidores adicionais.
+Confirme **archviz 3.0.0 · 14 skills · 1 regra**. Abra uma sessão nova. A memória da versão 2 é reutilizada. O fluxo cria um histórico separado no primeiro uso, sem presumir que o trabalho antigo já passou pela revisão. [Veja como migrar, retomar e voltar à versão anterior](FLUXO.md).
 
-Comece com uma leitura sem alterar o arquivo:
+## Escolha como trabalhar
 
-```text
-/archviz:conexao
-Inspecione a cena ativa pelo Blender Lab MCP. Informe versão, unidades, câmera,
-modo e número de objetos. Pare antes de modificar qualquer dado.
-```
-
-Se a ponte escolhida for MCP for Blender, indique esse nome no pedido. Depois experimente:
+**Ciclo completo** — use `/archviz:projeto`. O agente continua até a entrega ou até encontrar um impedimento que não consiga resolver sozinho. Indique se deseja aprovar uma prévia pessoalmente.
 
 ```text
 /archviz:projeto
-Crie em uma coleção nova uma sala de 5 × 4 m com pé-direito de 2,80 m.
-Na parede norte de 5 m, centralize uma janela de 2,40 × 1,50 m com peitoril
-de 90 cm. Use piso de pedra e um banco de nogueira de 2 m na parede oposta.
-Confira as cotas em planta. Mostre a prova neutra antes dos materiais.
-Quero a imagem principal em 16:9 e um detalhe da união do pé com o assento.
+Na pasta aberta, crie um banco de nogueira de 2000 × 470 × 450 mm
+com tolerância de 1 mm. Quero uma perspectiva de 1440 × 810 pixels
+e um detalhe da união do pé com o assento de 1000 × 1000 pixels.
+Use luz lateral e piso de pedra. Pare para minha aprovação da prova neutra.
 ```
 
-## Escolha a etapa
+**Uma etapa por vez** — use os comandos abaixo em ordem. Cada etapa formal consulta o controlador e para após registrar a aprovação. Para continuar depois, use /archviz:projeto ou invoque a próxima etapa.
+
+| Comando no Antigravity | Pergunta que a etapa responde | Resultado |
+|---|---|---|
+| [/archviz:spec](skills/spec/SKILL.md) | O que será entregue e em qual escala? | Briefing, cotas, tolerância e vistas |
+| [/archviz:plan](skills/plan/SKILL.md) | Como construir e verificar com segurança? | Componentes, sequência e testes |
+| [/archviz:build](skills/build/SKILL.md) | A geometria corresponde às medidas? | Modelo, medições e prova neutra |
+| [/archviz:lookdev](skills/lookdev/SKILL.md) | Como materiais e iluminação aparecem na câmera? | Cena com acabamento e prévia |
+| [/archviz:review](skills/review/SKILL.md) | A imagem e a cena atendem ao briefing? | Parecer e auditoria da cena |
+| [/archviz:render](skills/render/SKILL.md) | As vistas finais abrem na resolução combinada? | Imagens, cena final e auditoria de reabertura |
+
+Para consultar o andamento, peça ao agente que use `status` do controlador. No terminal, execute `python3 scripts/workflow.py --help` na pasta do plugin para ver o significado de cada ação.
+
+**Tarefa avulsa** — peça apenas uma inspeção ou um material usando uma especialidade abaixo. Isso não aprova uma etapa formal. Para incorporar uma alteração ao trabalho já aprovado, volte à primeira etapa afetada.
+
+## Como o fluxo impede saltos
+
+A [regra AGENTS.md](rules/AGENTS.md) orienta o agente. O [controlador Python](scripts/workflow.py) exige a etapa atual, a revisão correta, a resposta a cada critério e os arquivos previstos. Se a geometria falhar na revisão, voltar a build mantém o briefing e o plano e exige nova validação da modelagem em diante. O histórico preserva o motivo da correção.
+
+| Arquivo local do trabalho | Finalidade |
+|---|---|
+| .archviz/project-state.json | Decisões, cotas e pendências da [memória](MEMORIA.md) |
+| .archviz/snapshot.json | Referência opcional para medir diferenças entre lotes |
+| .archviz/workflow.json | Aprovações, evidências, revisões, bloqueios e retornos |
+
+A validação técnica depende das medições fornecidas e dos arquivos. A avaliação do realismo exige inspeção visual. Consulte o **[guia do fluxo com exemplos completos](FLUXO.md)** e a [medição de contexto](TOKENS.md). Há também um [modelo opcional de GEMINI.md](templates/GEMINI.md) para projetos externos.
+
+## Coordenador e especialidades da versão 2
+
 
 | Skill | Quando usar | Evidência esperada |
 |---|---|---|
@@ -75,11 +95,12 @@ blender -b --factory-startup renders/v001/galeria.blend --python-exit-code 1 -P 
 
 A primeira chamada gera o arquivo editável e um PNG de 1440 × 810. A segunda verifica o relatório, as dimensões e os apoios do banco, uma cena sem câmera, a paginação e a detecção de mudanças em memória. O teste encerra sem salvar essas mudanças. Testado com bpy 4.5.3 LTS e Blender 5.3.1 RC. As versões podem produzir diferenças de cor e ruído.
 
-Para verificar a estrutura do plugin:
+Para experimentar as seis etapas, veja a [demonstração reproduzível](examples/fluxo/README.md). Para verificar a estrutura do plugin e as travas de aprovação:
 
 ```bash
 python3 tests/check.py
 python3 tests/state.py
+python3 tests/test_workflow.py
 agy plugin validate . --strict
 ```
 

@@ -1,0 +1,19 @@
+{
+  "projeto": "Galeria",
+  "rev": 5,
+  "etapa": "render",
+  "evidencias": {
+    "configuracao": "Cycles, limite de 96 amostras, redução de ruído e saída 1440 × 810.",
+    "qualidade": "Imagem aberta em tamanho real. O assento aparece inteiro e os pés ficam dentro do quadro.",
+    "reabertura": "final.blend reaberto em processo separado com câmera ativa e 112 malhas.",
+    "entrega": "Vista principal em PNG e arquivo editável sob MIT. Estudo visual sem detalhamento para fabricação."
+  },
+  "bloqueios": [],
+  "arquivos": {
+    "final": "final.blend",
+    "reabertura": "final.json"
+  },
+  "imagens": {
+    "principal": "final.png"
+  }
+}

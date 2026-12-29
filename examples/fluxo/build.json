@@ -1,0 +1,21 @@
+{
+  "projeto": "Galeria",
+  "rev": 2,
+  "etapa": "build",
+  "evidencias": {
+    "medicao": "tests/blender.py agrega as caixas mundiais de Banco.* nos eixos X, Y e Z.",
+    "geometria": "Na prova neutra, as ripas se distinguem e não há fresta visível junto à parede.",
+    "apoios": "O teste de coordenada mínima confirma Z igual a zero no conjunto.",
+    "prova": "A vista neutra mostra o banco inteiro e o apoio do vaso no assento."
+  },
+  "bloqueios": [],
+  "arquivos": {
+    "modelo": "base.blend",
+    "neutra": "neutra.png"
+  },
+  "medidas_mm": {
+    "largura": 2000,
+    "profundidade": 470,
+    "altura": 450
+  }
+}

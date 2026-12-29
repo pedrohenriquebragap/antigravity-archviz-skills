@@ -1,0 +1,25 @@
+{
+  "projeto": "Galeria",
+  "rev": 0,
+  "etapa": "spec",
+  "evidencias": {
+    "escopo": "Apresentar o banco ripado da galeria em uma perspectiva horizontal.",
+    "referencias": "Cena procedural original de examples/galeria.py, licenciada sob MIT.",
+    "escala": "Comprimento nominal de 2000 mm, tolerância de 1 mm para esta demonstração.",
+    "acabamentos": "Nogueira longitudinal no assento, piso de pedra e sol lateral."
+  },
+  "bloqueios": [],
+  "arquivos": {},
+  "cotas_mm": {
+    "largura": 2000,
+    "profundidade": 470,
+    "altura": 450
+  },
+  "tolerancia_mm": 1,
+  "vistas": {
+    "principal": [
+      1440,
+      810
+    ]
+  }
+}

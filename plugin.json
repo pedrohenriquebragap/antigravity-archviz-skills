@@ -1,9 +1,9 @@
 {
   "name": "archviz",
   "displayName": "Archviz • Blender",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "logo": "assets/logo.svg",
-  "description": "Arquitetura, maquetes em escala e mobiliário fotorrealista com Blender e MCP.",
+  "description": "Fluxo em seis etapas para arquitetura, maquetes e mobiliário no Blender com MCP.",
   "author": {"name": "pedrohenriquebragap"},
   "suggestedPrompts": [
     "Planeje um interior a partir da planta e valide as cotas antes de modelar.",

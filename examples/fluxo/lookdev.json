@@ -1,0 +1,16 @@
+{
+  "projeto": "Galeria",
+  "rev": 3,
+  "etapa": "lookdev",
+  "evidencias": {
+    "pbr": "Coordenadas procedurais locais com veio longitudinal no assento e vertical nos pés.",
+    "luz": "Sol lateral e luz de área preservam o desenho das sombras no piso.",
+    "camera": "Lente de 50 mm com deslocamento vertical e transformação AgX.",
+    "previa": "O destaque no vaso separa a cerâmica do painel ripado escuro."
+  },
+  "bloqueios": [],
+  "arquivos": {
+    "cena": "look.blend",
+    "previa": "prova.png"
+  }
+}
