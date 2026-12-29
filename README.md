@@ -23,7 +23,13 @@ agy plugin install https://github.com/pedrohenriquebragap/antigravity-archviz-sk
 agy plugin list
 ```
 
-Confirme **archviz 3.0.0 · 14 skills · 1 regra**. Abra uma sessão nova. A memória da versão 2 é reutilizada. O fluxo cria um histórico separado no primeiro uso, sem presumir que o trabalho antigo já passou pela revisão. [Veja como migrar, retomar e voltar à versão anterior](FLUXO.md).
+Confirme **archviz 3.1.0 · 14 skills · 1 regra**. Abra uma sessão nova. A memória da versão 2 é reutilizada. O fluxo cria um histórico separado no primeiro uso, sem presumir que o trabalho antigo já passou pela revisão. [Veja como migrar, retomar e voltar à versão anterior](FLUXO.md).
+
+## Novidades da versão 3.1
+
+Em [spec](skills/spec/SKILL.md), escolha CYCLES ou BLENDER_EEVEE como motor de entrega. A [auditoria configurável](AUDITORIA.md) ignora guias em coleções ocultas para render e pode verificar topologia, n-gons, colisões entre sólidos e o arco de abertura de portas. Veja o [exemplo para P1, P2, geladeira e balcão](examples/auditoria/cozinha.json).
+
+Atualize da 3.0 com o mesmo comando de instalação. Os projetos existentes continuam usando Cycles e a auditoria básica. Para mudar o motor ou exigir novas verificações num projeto já aprovado, volte a spec. Para um diagnóstico avulso não é preciso reabrir o fluxo.
 
 ## Escolha como trabalhar
 
@@ -75,7 +81,7 @@ A validação técnica depende das medições fornecidas e dos arquivos. A avali
 | [maquete](skills/maquete/SKILL.md) | Redução, base e vista explodida | Escala conferida e original preservado |
 | [mobiliario](skills/mobiliario/SKILL.md) | Marcenaria, estofados e produto | Envoltória, apoios e juntas |
 | [materiais](skills/materiais/SKILL.md) | UV, PBR e acabamento | Provas sob luz difusa e rasante |
-| [fotografia](skills/fotografia/SKILL.md) | Luz, câmera, cor e Cycles | Comparação de recortes na resolução final |
+| [fotografia](skills/fotografia/SKILL.md) | Luz, câmera, cor e motor de entrega | Comparação de recortes na resolução final |
 | [revisao](skills/revisao/SKILL.md) | Conferir e entregar | Relatório técnico e análise visual |
 
 ### Outros dois pedidos para experimentar
@@ -101,6 +107,7 @@ Para experimentar as seis etapas, veja a [demonstração reproduzível](examples
 python3 tests/check.py
 python3 tests/state.py
 python3 tests/test_workflow.py
+blender -b --factory-startup --python-exit-code 1 -P tests/auditoria.py
 agy plugin validate . --strict
 ```
 

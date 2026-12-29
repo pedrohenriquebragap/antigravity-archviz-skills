@@ -27,7 +27,7 @@ agy plugin install https://github.com/pedrohenriquebragap/antigravity-archviz-sk
 agy plugin list
 ```
 
-3. Confirme **archviz 3.0.0**, 14 skills e uma regra. Na pasta habitual do trabalho, peça ao agente:
+3. Confirme **archviz 3.1.0**, 14 skills e uma regra. Na pasta habitual do trabalho, peça ao agente:
 
 ```text
 /archviz:projeto
@@ -76,15 +76,18 @@ Repita criterios, modelo e aprovar na etapa indicada em status. A revisão aumen
 
 ### Auditar o arquivo correto
 
+Para configurar motor_entrega e os testes opcionais, consulte [auditoria](AUDITORIA.md). Use um destino livre para a cópia de spec e exporte a versão vigente após qualquer retorno.
+
 Para review abra a cena aprovada em lookdev em processo separado. Para render faça o mesmo com a versão final. Use os nomes do seu projeto e destinos JSON livres. Se o Blender não estiver no PATH, substitua blender pelo caminho completo do executável.
 
 ```bash
 A="$(dirname "$W")/audit_file.py"
-blender -b --factory-startup --disable-autoexec "$P/look.blend" --python-exit-code 1 -P "$A" -- "$P/look.json"
-blender -b --factory-startup --disable-autoexec "$P/final.blend" --python-exit-code 1 -P "$A" -- "$P/final.json"
+python3 "$W" "$P" consultar --etapa spec > "$P/spec-auditoria.json"
+blender -b --factory-startup --disable-autoexec "$P/look.blend" --python-exit-code 1 -P "$A" -- "$P/look.json" --spec "$P/spec-auditoria.json"
+blender -b --factory-startup --disable-autoexec "$P/final.blend" --python-exit-code 1 -P "$A" -- "$P/final.json" --spec "$P/spec-auditoria.json"
 ```
 
-Execute cada linha quando o arquivo correspondente estiver pronto. O relatório deve mostrar Cycles, câmera ativa, malhas e zero avisos. A auditoria inclui a soma SHA-256 do .blend aberto. Uma cena modificada exige nova inspeção. O relatório simples do MCP ajuda a diagnosticar problemas, mas não inclui o vínculo exigido nessas duas etapas. Se uma escala local intencional gerar alerta, preserve o original e prepare uma cópia validada para entrega. Não aplique correções globais para eliminar avisos.
+Execute cada linha quando o arquivo correspondente estiver pronto. O relatório deve mostrar o motor definido em spec, câmera ativa, malhas e zero avisos. A auditoria inclui a soma SHA-256 do .blend aberto. Uma cena modificada exige nova inspeção. O relatório simples do MCP ajuda a diagnosticar problemas, mas não inclui o vínculo exigido nessas duas etapas. Se uma escala local intencional gerar alerta, preserve o original e prepare uma cópia validada para entrega. Não aplique correções globais para eliminar avisos.
 
 ### Corrigir, bloquear ou reabrir
 

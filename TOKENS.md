@@ -25,6 +25,10 @@ Para comparar diretamente a versão instalada com a 2.0 em um clone com históri
 uv run --no-project --with tiktoken python scripts/tokens.py --base 3464b54
 ```
 
+## Versão 3.1
+
+A regra permanece em 110 tokens. Os metadados passam a 326. A soma da regra com todas as skills é 3.029. O ambiente completo com o protocolo soma 3.220. O guia de auditoria é consultado sob demanda. Prefira pares nomeados para investigar interferências locais. A análise geométrica ocorre dentro do Blender e o relatório pode ser paginado.
+
 ## Respostas do Blender
 
 No arquivo da galeria, com 115 objetos, o teste desloca uma ripa em 10 mm em memória, sem salvar o arquivo. Resultados no Blender 5.3.1 RC:

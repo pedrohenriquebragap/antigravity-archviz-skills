@@ -1,0 +1,24 @@
+{
+  "motor_entrega": "BLENDER_EEVEE",
+  "auditoria": {
+    "topologia": true,
+    "ngons": true,
+    "duplicados_mm": 0.01,
+    "colisoes": false,
+    "pares": [["Geladeira", "Balcão"]],
+    "portas": [
+      {
+        "objeto": "P1",
+        "obstaculos": ["Geladeira", "Balcão"],
+        "angulo_graus": 90,
+        "passo_graus": 2
+      },
+      {
+        "objeto": "P2",
+        "obstaculos": ["Geladeira", "Balcão"],
+        "angulo_graus": -90,
+        "passo_graus": 2
+      }
+    ]
+  }
+}

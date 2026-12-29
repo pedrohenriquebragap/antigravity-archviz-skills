@@ -10,6 +10,7 @@ import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 
+import audit_config
 import state
 
 GATES = {
@@ -96,6 +97,8 @@ def form(stage, active, project, revision):
     }
     if stage == "spec":
         data.update(
+            motor_entrega="CYCLES",
+            auditoria={},
             cotas_mm={"largura": None, "altura": None},
             tolerancia_mm=None,
             vistas={"principal": [None, None]},
@@ -119,6 +122,13 @@ def validate(report, stage, active, project, revision):
         and report["rev"] == revision,
         "Projeto ou revisão do formulário divergente. Gere novo modelo.",
     )
+    if stage == "spec":
+        # Os históricos 3.0 anteriores não contêm os campos opcionais.
+        audit_config.motor(report.get("motor_entrega", "CYCLES"))
+        audit_config.options(report.get("auditoria", {}))
+        for key in ("motor_entrega", "auditoria"):
+            if key not in report:
+                template.pop(key)
     require(report.keys() == template.keys(), "Campos divergentes. Consulte modelo.")
     notes = report["evidencias"]
     require(
@@ -288,11 +298,22 @@ def files(root, report, active, known):
             else paths["final"]
         )
         target = (root / blend).resolve().relative_to(root).as_posix()
+        spec = active["spec"]
+        expected = audit_config.motor(spec.get("motor_entrega", "CYCLES"))
         require(
-            audit.get("motor") == "CYCLES"
-            and audit.get("blend_sha256")
-            == known.get(target, dict(entries).get(target)),
-            "Auditoria não corresponde à cena Cycles. Gere novamente com audit_file.py.",
+            audit_config.motor(audit.get("motor")) == expected
+            and audit_config.motor(audit.get("motor_entrega", audit.get("motor")))
+            == expected,
+            f"Motor divergente. A especificação exige {expected}.",
+        )
+        require(
+            audit_config.options(audit.get("auditoria", {}))
+            == audit_config.options(spec.get("auditoria", {})),
+            "Opções da auditoria divergem do spec. Gere o relatório com --spec.",
+        )
+        require(
+            audit.get("blend_sha256") == known.get(target, dict(entries).get(target)),
+            "Auditoria não corresponde à cena. Gere novamente com audit_file.py.",
         )
     return dict(entries)
 

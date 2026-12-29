@@ -1,7 +1,7 @@
 {
   "name": "archviz",
   "displayName": "Archviz • Blender",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "logo": "assets/logo.svg",
   "description": "Fluxo em seis etapas para arquitetura, maquetes e mobiliário no Blender com MCP.",
   "author": {"name": "pedrohenriquebragap"},

@@ -6,7 +6,7 @@ Aplique este roteiro a trabalhos de visualização no Blender. Para dúvidas con
 
 - Briefing completo ou várias disciplinas → projeto.
 - Ambientes e fachadas → arquitetura. Miniaturas → maquete. Marcenaria e estofados → mobiliario.
-- Superfícies → materiais. Câmera, iluminação e Cycles → fotografia. Avaliação e entrega → revisao.
+- Superfícies → materiais. Câmera, iluminação e motor de entrega → fotografia. Avaliação e entrega → revisao.
 - Abra somente o arquivo skills/<nome>/SKILL.md necessário. Antes do primeiro acesso à cena siga conexao uma vez por sessão. Revalide após troca de arquivo ou reconexão.
 
 ## Contexto e evidências

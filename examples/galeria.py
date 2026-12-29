@@ -101,7 +101,7 @@ for i in range(-5, 6):
         box('Piso', (i, j, -.03), (.998,.998,.06), stone, .0008)
 box('Parede', (0,1.59,1.78), (10,.18,3.64), lime)
 box('Laje', (0,0,3.68), (10,8,.16), lime)
-box('Retorno', (2.4,0,1.8), (.2,4,3.6), lime)
+box('Retorno', (2.4,-.25,1.8), (.2,3.5,3.6), lime)
 for i in range(18):
     box('Painel', (1.14+i*.066,1.445,1.8), (.054,.11,3.6), end)
 for i in range(12):

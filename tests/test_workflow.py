@@ -61,6 +61,50 @@ class WorkflowTest(TestCase):
             wf.run(self.p, "aprovar", rev=self.info["rev"], report=obj)
         self.assertEqual(before, (self.d / "workflow.json").read_bytes())
 
+    def test_motor_e_cobertura(self):
+        obj = self.sample()
+        obj["motor_entrega"] = "BLENDER_EEVEE"
+        obj["auditoria"] = {
+            "topologia": True,
+            "ngons": True,
+            "pares": [["P1", "Balcao"]],
+        }
+        self.info = wf.run(self.p, "aprovar", rev=0, report=obj)
+        self.advance(3)
+        self.reject(self.sample())
+        for key, motor in (("look", "BLENDER_EEVEE_NEXT"), ("final", "BLENDER_EEVEE")):
+            path = self.p / (key + ".json")
+            report = json.loads(path.read_text())
+            report["motor"] = motor
+            path.write_text(json.dumps(report))
+            self.reject(self.sample())
+            report["auditoria"] = obj["auditoria"]
+            path.write_text(json.dumps(report))
+            self.advance()
+        self.assertEqual(self.info["estado"], "concluído")
+
+    def test_spec_opcoes(self):
+        self.assertEqual(wf.run(self.p, "modelo")["motor_entrega"], "CYCLES")
+        for patch in [
+            {"motor_entrega": "WORKBENCH"},
+            {"auditoria": {"ngons": "false"}},
+            {"auditoria": {"pares": [["obj", "obj"]]}},
+            {"auditoria": {"maniflod": True}},
+            {
+                "auditoria": {
+                    "portas": [
+                        {
+                            "objeto": "P1",
+                            "obstaculos": ["G"],
+                            "angulo_graus": 90,
+                            "passo_graus": 0,
+                        }
+                    ]
+                }
+            },
+        ]:
+            self.reject(dict(self.sample(), **patch))
+
     def test_migration(self):
         (self.d / "workflow.json").unlink()
         (self.d / "snapshot.json").write_bytes(b'{"base":true}')
