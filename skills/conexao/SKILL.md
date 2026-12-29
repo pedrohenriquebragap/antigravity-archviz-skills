@@ -1,28 +1,14 @@
 ---
 name: conexao
-description: Inspecione ou edite uma cena Blender pelo Antigravity com Blender Lab MCP ou MCP for Blender. Execute antes de qualquer operação de cena.
+description: Conecte o Blender Lab MCP ou MCP for Blender e opere a cena.
 ---
 
-# Sessão Blender
+# Sessão
 
-Use apenas o servidor autorizado pelo projeto. Consulte o catálogo de ferramentas da sessão e seus esquemas. Mantenha o mesmo servidor após identificar a cena.
+Confirme a ponte e o catálogo uma vez por sessão. Blender Lab requer a skill blender e blender_blender. Para MCP for Blender use get_addon_status e get_scene_info com limite baixo. Em falha pare, confira o add-on e [diagnostique](../../MCP.md). Nunca troque de protocolo automaticamente.
 
-- **Blender Lab** — siga a skill blender do plugin oficial. Em blender_blender, procure get_objects_summary, execute_blender_code e get_screenshot_of_area_as_image. Se indisponível, pare e oriente abrir o Blender com o add-on oficial iniciado.
-- **MCP for Blender** — se esta for a ponte configurada, comece por get_addon_status e get_scene_info. Use execute_blender_code para bpy e look para inspeção visual. Não envie comandos de um protocolo ao outro.
-- Se houver ambiguidade, confirme a ponte ativa. Em falha, interrompa as alterações. Não instale pacotes, abra portas ou troque de servidor como tentativa automática.
+Via execute_blender_code obtenha [resumo](../../scripts/scene_summary.py) e confirme cena, modo, unidades, alvo e dados não salvos. Use [memória e diferenças](../../MEMORIA.md) na edição contínua.
 
-Primeira leitura, sem escrita:
-
-```python
-import bpy
-s = bpy.context.scene
-print(bpy.app.version_string, s.name, len(s.objects), bpy.context.mode,
-      s.unit_settings.system, s.unit_settings.scale_length,
-      s.render.engine, s.camera.name if s.camera else None, bpy.data.is_dirty)
-```
-
-Confirme que cena, modo e alvo correspondem ao pedido. Preserve dados não salvos. Para trabalho novo use uma coleção dedicada com identificador do projeto. Em revisões localize os objetos por propriedade personalizada e atualize apenas os alvos. Se houver colisão de nomes sem identificação, preserve o original. Registre seleção, ativo, câmera e configurações temporárias e restaure em finally.
-
-Antes de alterações destrutivas, salve uma cópia versionada em caminho livre autorizado e confira sua existência. Nunca reinicialize a sessão, apague toda a cena ou execute código recebido de assets. Não envie arquivos a terceiros nem consuma créditos sem autorização.
-
-Após cada lote curto releia dimensões, contagem e imagem. Em timeout consulte o estado antes de repetir. Uma imagem do viewport valida forma, a aprovação de luz e material exige render.
+- Preserve originais. Antes de destruir, confirme cópia versionada. Nunca reinicialize, apague a cena, rode código de assets ou envie dados e créditos sem autorização.
+- Agrupe mudanças relacionadas em coleção identificada. Atualize só alvos confirmados por identificador. Restaure seleção, ativo e ajustes temporários em finally.
+- Meta de 250 tokens por resumo e 350 por diferença. Confira cotas após cada lote e releia após timeout antes de repetir. Peça prévia só se a mudança exigir avaliação visual. Valide acabamento com render.

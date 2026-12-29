@@ -31,4 +31,4 @@ uv run --no-project --with 'mcp>=1.10,<2' python scripts/testar_lab.py --porta 1
 
 O teste inicia o lançador definido pelo plugin local em `~/.gemini/config/plugins/blender/mcp_config.json` e executa apenas a auditoria na instância de teste. Revise essa configuração antes de usá-la. Para outro diretório passe `--plugin CAMINHO`. O teste foi desenvolvido para o plugin Blender 1.0.0 com Blender Lab 1.0.3. Encerre o primeiro processo com Ctrl+C após a leitura.
 
-O JSON mostra até 30 avisos. Confira o total, as unidades e a imagem. Para a galeria original espere zero avisos. O teste cobre o transporte e o script de leitura. A escolha de ferramentas pelo modelo em uma conversa pode variar.
+O JSON mostra oito avisos por padrão e aceita até 30 por página. Consulte [memória e paginação](MEMORIA.md). Confira o total, as unidades e a imagem. Para a galeria original espere zero avisos. O teste cobre o transporte e o script de leitura. A escolha de ferramentas pelo modelo em uma conversa pode variar.

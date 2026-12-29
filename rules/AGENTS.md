@@ -1,0 +1,1 @@
+Somente para arquitetura, maquete ou móvel no Blender, use archviz:projeto para trabalho completo ou a skill archviz da etapa. Antes de acessar a cena siga archviz:conexao. Retome .archviz/project-state.json se existir, conferindo o alvo. Prefira diferenças por lote, referências sob demanda e prévias só para decisões visuais. Preserve os originais.

@@ -6,6 +6,15 @@ Oito skills em português para desenvolver **arquitetura, maquetes e mobiliário
 
 *Galeria · banco de 2.000 × 470 × 450 mm · câmera de 50 mm · materiais procedurais · [código da cena](examples/galeria.py) · [baixar os arquivos Blender](https://github.com/pedrohenriquebragap/antigravity-archviz-skills/releases/tag/v1.0.0)*
 
+## Versão 2.0
+
+O [AGENTS.md integrado](rules/AGENTS.md) orienta a seleção de skills. O Antigravity carrega essa regra do diretório rules. As instruções detalhadas ficam em referências consultadas conforme a tarefa.
+
+- **Contexto** — o roteiro de ambiente caiu de 2.547 para 1.256 tokens de instruções. Veja a [metodologia, os custos adicionais e os limites da estimativa](TOKENS.md).
+- **Retomada** — a [memória por pasta](MEMORIA.md) registra cotas em mm, decisões, pendências e revisão. O script rejeita gravações com revisão antiga.
+- **Blender** — peça um [resumo](scripts/scene_summary.py), verifique [diferenças](scripts/scene_diff.py) após cada lote e consulte a auditoria por páginas. O plugin não inicia processos em segundo plano. A skill orienta o agente a executar esses passos.
+- **Projetos externos** — [GEMINI.md](templates/GEMINI.md) é um modelo opcional para copiar ou incorporar às instruções de um projeto. Preserve as instruções existentes. A instalação do plugin já inclui a regra nativa.
+
 ## Comece pelo Antigravity
 
 Com o [Antigravity CLI](https://www.agy.dev/docs/plugins/) instalado, execute no terminal:
@@ -15,7 +24,7 @@ agy plugin install https://github.com/pedrohenriquebragap/antigravity-archviz-sk
 agy plugin list
 ```
 
-Confira se aparece **archviz** com oito skills. Abra uma nova sessão. Para editar cenas, configure uma das pontes do [guia MCP](MCP.md). O pacote usa o servidor existente e não registra servidores adicionais.
+Confira se aparece **archviz 2.0.0** com oito skills e uma regra. Para atualizar da v1, repita a instalação após preservar eventuais edições locais no plugin. Abra uma nova sessão. Para editar cenas, configure uma das pontes do [guia MCP](MCP.md). O pacote usa o servidor existente e não registra servidores adicionais.
 
 Comece com uma leitura sem alterar o arquivo:
 
@@ -64,12 +73,13 @@ blender -b --factory-startup --python-exit-code 1 -P examples/galeria.py -- rend
 blender -b --factory-startup renders/v001/galeria.blend --python-exit-code 1 -P tests/blender.py
 ```
 
-A primeira chamada gera o arquivo editável e um PNG de 1440 × 810. A segunda verifica o relatório, as três dimensões do banco, a altura mínima dos pés e uma cena de controle sem câmera. Testado com bpy 4.5.3 LTS e Blender 5.3.1 RC. As versões podem produzir diferenças de cor e ruído.
+A primeira chamada gera o arquivo editável e um PNG de 1440 × 810. A segunda verifica o relatório, as dimensões e os apoios do banco, uma cena sem câmera, a paginação e a detecção de mudanças em memória. O teste encerra sem salvar essas mudanças. Testado com bpy 4.5.3 LTS e Blender 5.3.1 RC. As versões podem produzir diferenças de cor e ruído.
 
 Para verificar a estrutura do plugin:
 
 ```bash
 python3 tests/check.py
+python3 tests/state.py
 agy plugin validate . --strict
 ```
 

@@ -1,0 +1,1 @@
+Para visualização de arquitetura, maquetes e móveis no Blender use o plugin archviz. Escolha /archviz:projeto para trabalhos completos. Antes de acessar o Blender use /archviz:conexao. Preserve o projeto existente e consulte somente as referências relevantes.

@@ -2,3 +2,5 @@ __pycache__/
 *.blend*
 renders/
 .env
+.archviz/
+.ruff_cache/
